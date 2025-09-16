@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa: Criação de Conteúdo Digital - Nebula</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2E86AB 0%, #A23B72 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        .form-content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #2E86AB;
+        }
+
+        .section h2 {
+            color: #2E86AB;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .question-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+            line-height: 1.4;
+        }
+
+        .question-subtitle {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            border-color: #2E86AB;
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: #2E86AB;
+            box-shadow: 0 0 0 3px rgba(46, 134, 171, 0.1);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+
+        .highlight-question {
+            border: 2px solid #F18F01;
+            background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+        }
+
+        .highlight-question .question-label {
+            color: #E65100;
+        }
+
+        .submit-section {
+            text-align: center;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #2E86AB 0%, #A23B72 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 20px rgba(46, 134, 171, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(46, 134, 171, 0.4);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #e9ecef;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2E86AB, #A23B72);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .form-content {
+                padding: 30px 20px;
+            }
+            
+            .section {
+                padding: 20px 15px;
+            }
+            
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Pesquisa: Criação de Conteúdo Digital</h1>
+            <p>Estamos desenvolvendo uma solução inovadora para criação de conteúdo digital e sua experiência é fundamental para entendermos as necessidades reais do mercado brasileiro.<br><br>
+            ⏱️ Tempo estimado: 8-10 minutos<br>
+            🎁 Primeiros 50 respondentes receberão um relatório exclusivo com insights do mercado</p>
+        </div>
+
+        <form class="form-content" id="contentForm" action="https://formspree.io/f/xpznqnzq" method="POST">
+            <!-- SEÇÃO 1: PERFIL DA EMPRESA -->
+            <div class="section">
+                <h2>📊 Perfil da Empresa</h2>
+                
+                <div class="question">
+                    <div class="question-label">1. Qual o segmento principal da sua empresa?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="segmento" value="ecommerce">
+                            E-commerce/Varejo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="segmento" value="cpg">
+                            Bens de Consumo (CPG)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="segmento" value="cosmeticos">
+                            Cosméticos/Beleza
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="segmento" value="alimenticio">
+                            Alimentício/Bebidas
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="segmento" value="tecnologia">
+                            Tecnologia/Software
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="segmento" value="financeiro">
+                            Serviços Financeiros
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="segmento" value="educacao">
+                            Educação
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="segmento" value="saude">
+                            Saúde/Farmacêutico
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="segmento" value="automotivo">
+                            Automotivo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="segmento" value="outro">
+                            Outro: <input type="text" class="text-input" style="margin-left: 10px; width: 200px;" name="segmento_outro">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">2. Porte da empresa:</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="porte" value="startup">
+                            Startup/Pequena (até 50 funcionários)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="porte" value="media">
+                            Média (51-500 funcionários)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="porte" value="grande">
+                            Grande (500+ funcionários)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="porte" value="multinacional">
+                            Multinacional
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">3. Quantos produtos/SKUs vocês têm no portfólio?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="skus" value="1-50">
+                            1-50
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="skus" value="51-200">
+                            51-200
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="skus" value="201-1000">
+                            201-1000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="skus" value="1000+">
+                            1000+
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="skus" value="nao_aplica">
+                            Não se aplica (empresa de serviços)
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 2: VOLUME E FREQUÊNCIA -->
+            <div class="section">
+                <h2>📈 Volume e Frequência de Conteúdo</h2>
+                
+                <div class="question">
+                    <div class="question-label">4. Em média, quantas peças de conteúdo visual vocês criam por mês?</div>
+                    <div class="grid-2">
+                        <div>
+                            <label>Fotos de produto:</label>
+                            <select class="text-input" name="fotos_mes">
+                                <option value="">Selecione</option>
+                                <option value="0-10">0-10 peças</option>
+                                <option value="11-50">11-50 peças</option>
+                                <option value="51-100">51-100 peças</option>
+                                <option value="101-300">101-300 peças</option>
+                                <option value="300+">300+ peças</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Vídeos de produto:</label>
+                            <select class="text-input" name="videos_mes">
+                                <option value="">Selecione</option>
+                                <option value="0-10">0-10 peças</option>
+                                <option value="11-50">11-50 peças</option>
+                                <option value="51-100">51-100 peças</option>
+                                <option value="101-300">101-300 peças</option>
+                                <option value="300+">300+ peças</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Artes para redes sociais:</label>
+                            <select class="text-input" name="artes_mes">
+                                <option value="">Selecione</option>
+                                <option value="0-10">0-10 peças</option>
+                                <option value="11-50">11-50 peças</option>
+                                <option value="51-100">51-100 peças</option>
+                                <option value="101-300">101-300 peças</option>
+                                <option value="300+">300+ peças</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Materiais de marketing:</label>
+                            <select class="text-input" name="marketing_mes">
+                                <option value="">Selecione</option>
+                                <option value="0-10">0-10 peças</option>
+                                <option value="11-50">11-50 peças</option>
+                                <option value="51-100">51-100 peças</option>
+                                <option value="101-300">101-300 peças</option>
+                                <option value="300+">300+ peças</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">5. Com que frequência vocês fazem campanhas sazonais ou lançamentos?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="campanhas_freq" value="mensal">
+                            Mensalmente
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="campanhas_freq" value="trimestral">
+                            Trimestralmente
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="campanhas_freq" value="semestral">
+                            Semestralmente
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="campanhas_freq" value="datas_especiais">
+                            Apenas datas especiais (Black Friday, Natal, etc.)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="campanhas_freq" value="raramente">
+                            Raramente fazemos campanhas
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 3: CUSTOS ATUAIS -->
+            <div class="section highlight-question">
+                <h2>💰 Custos Atuais - A Realidade dos Números</h2>
+                
+                <div class="question">
+                    <div class="question-label">6. Quanto vocês gastam ANUALMENTE com criação de conteúdo visual?</div>
+                    <div class="question-subtitle">Inclua: agências, freelancers, produtoras, equipe interna, equipamentos</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="gasto_anual" value="ate_50k">
+                            Até R$ 50.000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="gasto_anual" value="50k_150k">
+                            R$ 50.001 - R$ 150.000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="gasto_anual" value="150k_300k">
+                            R$ 150.001 - R$ 300.000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="gasto_anual" value="300k_500k">
+                            R$ 300.001 - R$ 500.000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="gasto_anual" value="500k_1m">
+                            R$ 500.001 - R$ 1.000.000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="gasto_anual" value="mais_1m">
+                            Mais de R$ 1.000.000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="gasto_anual" value="nao_sei">
+                            Não tenho essa informação consolidada
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">7. Se tivessem que estimar, quanto custa em média:</div>
+                    <div class="grid-3">
+                        <div>
+                            <label>1 foto de produto profissional:</label>
+                            <input type="text" class="text-input" name="custo_foto" placeholder="R$ ___">
+                        </div>
+                        <div>
+                            <label>1 vídeo de produto (30-60s):</label>
+                            <input type="text" class="text-input" name="custo_video" placeholder="R$ ___">
+                        </div>
+                        <div>
+                            <label>1 arte para redes sociais:</label>
+                            <input type="text" class="text-input" name="custo_arte" placeholder="R$ ___">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 4: TEMPO E PROCESSO -->
+            <div class="section">
+                <h2>⚡ Tempo e Processo - As Dores Reais</h2>
+                
+                <div class="question">
+                    <div class="question-label">8. Quanto tempo leva, em média, desde o briefing até a entrega final?</div>
+                    <div class="grid-2">
+                        <div>
+                            <label>Foto de produto:</label>
+                            <input type="number" class="text-input" name="tempo_foto" placeholder="dias">
+                        </div>
+                        <div>
+                            <label>Vídeo de produto:</label>
+                            <input type="number" class="text-input" name="tempo_video" placeholder="dias">
+                        </div>
+                        <div>
+                            <label>Arte para redes sociais:</label>
+                            <input type="number" class="text-input" name="tempo_arte" placeholder="dias">
+                        </div>
+                        <div>
+                            <label>Campanha completa:</label>
+                            <input type="number" class="text-input" name="tempo_campanha" placeholder="dias">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">9. Qual o maior gargalo no processo atual?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="gargalo" value="demora_producao">
+                            Demora na criação/produção
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="gargalo" value="muitas_revisoes">
+                            Muitas revisões necessárias
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="gargalo" value="custo_elevado">
+                            Custo elevado
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="gargalo" value="falta_consistencia">
+                            Falta de consistência entre peças
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="gargalo" value="aprovacao_interna">
+                            Dificuldade de aprovar internamente
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="gargalo" value="agenda_fornecedores">
+                            Agenda lotada de fornecedores
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="gargalo" value="briefing_claro">
+                            Falta de briefing claro
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">10. Quantas rodadas de revisão são necessárias, em média?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="revisoes" value="1-2">
+                            1-2 revisões
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="revisoes" value="3-4">
+                            3-4 revisões
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="revisoes" value="5+">
+                            5+ revisões
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="revisoes" value="varia">
+                            Varia muito por projeto
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 5: IA E INOVAÇÃO -->
+            <div class="section">
+                <h2>🤖 IA e Inovação</h2>
+                
+                <div class="question">
+                    <div class="question-label">11. Já tentaram usar IA (Inteligência Artificial) para criar conteúdo?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="usa_ia" value="sim_regular">
+                            Sim, usamos regularmente
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="usa_ia" value="sim_testamos">
+                            Sim, testamos mas não adotamos
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="usa_ia" value="nao_interesse">
+                            Não, mas temos interesse
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="usa_ia" value="nao_necessidade">
+                            Não, e não vemos necessidade
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="usa_ia" value="nao_conhecemos">
+                            Não conhecemos as opções disponíveis
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">12. Qual seria sua maior preocupação ao adotar IA para criação de conteúdo?</div>
+                    <div class="question-subtitle">Selecione todas que se aplicam</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes" value="identidade_marca">
+                            Perder identidade/personalidade da marca
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes" value="qualidade_inferior">
+                            Qualidade inferior ao trabalho humano
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes" value="dependencia_tech">
+                            Dependência tecnológica
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes" value="resistencia_equipe">
+                            Resistência da equipe interna
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes" value="problemas_legais">
+                            Problemas legais/direitos autorais
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes" value="custo_implementacao">
+                            Custo de implementação
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes" value="suporte_tecnico">
+                            Falta de suporte técnico adequado
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes" value="integracao_workflow">
+                            Dificuldade de integração com workflow atual
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 6: APROFUNDAMENTO IA -->
+            <div class="section">
+                <h2>🔍 Aprofundamento sobre IA</h2>
+                
+                <div class="question">
+                    <div class="question-label">13. Se NÃO usam IA atualmente, qual o principal motivo?</div>
+                    <div class="question-subtitle">Selecione todas que se aplicam</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="checkbox" name="motivos_nao_ia" value="nao_confia_qualidade">
+                            Não confiamos na qualidade dos resultados
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="motivos_nao_ia" value="complexo_implementar">
+                            Muito complexo de implementar
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="motivos_nao_ia" value="falta_controle">
+                            Falta de controle sobre o resultado final
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="motivos_nao_ia" value="preocupacoes_marca">
+                            Preocupações com identidade da marca
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="motivos_nao_ia" value="nao_sabe_comecar">
+                            Não sabemos por onde começar
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="motivos_nao_ia" value="custo_alto">
+                            Custo muito alto para testar
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="motivos_nao_ia" value="equipe_resistente">
+                            Equipe resistente à mudança
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="motivos_nao_ia" value="ja_usamos">
+                            Na verdade, já usamos IA
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">14. Se JÁ usam ou testaram IA, quais foram os principais problemas?</div>
+                    <div class="question-subtitle">Selecione todas que se aplicam</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="checkbox" name="problemas_ia" value="resultados_inconsistentes">
+                            Resultados muito inconsistentes
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="problemas_ia" value="falta_personalizacao">
+                            Não consegue personalizar para nossa marca
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="problemas_ia" value="precisa_edicao">
+                            Sempre precisa de muita edição manual depois
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="problemas_ia" value="dificil_revisar">
+                            Difícil fazer revisões específicas
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="problemas_ia" value="nao_mantem_padrao">
+                            Não consegue manter padrão visual
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="problemas_ia" value="prompts_complexos">
+                            Prompts muito complexos de criar
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="problemas_ia" value="custo_por_uso">
+                            Custo por uso ficou muito alto
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="problemas_ia" value="nao_se_adapta">
+                            Não se adapta ao nosso workflow
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="problemas_ia" value="nao_testamos">
+                            Não testamos ainda
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">15. Na sua opinião, IA poderia resolver quais destes problemas na sua empresa?</div>
+                    <div class="question-subtitle">Selecione todas que se aplicam</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="checkbox" name="ia_pode_resolver" value="aumentar_velocidade">
+                            Aumentar velocidade de criação
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="ia_pode_resolver" value="reduzir_custos">
+                            Reduzir custos de produção
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="ia_pode_resolver" value="manter_consistencia">
+                            Manter consistência visual da marca
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="ia_pode_resolver" value="escalar_volume">
+                            Escalar volume de conteúdo
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="ia_pode_resolver" value="liberar_equipe">
+                            Liberar equipe para tarefas estratégicas
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="ia_pode_resolver" value="melhorar_qualidade">
+                            Melhorar qualidade geral do conteúdo
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="ia_pode_resolver" value="nenhum">
+                            Nenhum, prefiro processos tradicionais
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="ia_pode_resolver" value="nao_sei">
+                            Não sei como IA ajudaria nosso negócio
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">16. Se uma solução de IA garantisse 90%+ de aprovação na primeira versão, isso mudaria sua percepção?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="ia_90_aprovacao" value="game_changer">
+                            Sim, seria um game changer total
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="ia_90_aprovacao" value="sim_cautela">
+                            Sim, mas ainda teria cautela
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="ia_90_aprovacao" value="precisa_ver">
+                            Precisaria ver para crer
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="ia_90_aprovacao" value="outros_fatores">
+                            Não, outros fatores são mais importantes
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="ia_90_aprovacao" value="nao_acredito">
+                            Não acredito que isso seja possível
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">17. Quanto da sua equipe criativa poderia ser realocada para atividades estratégicas se a produção fosse automatizada?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="realocacao_equipe" value="0-20">
+                            0-20% da equipe
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="realocacao_equipe" value="21-40">
+                            21-40% da equipe
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="realocacao_equipe" value="41-60">
+                            41-60% da equipe
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="realocacao_equipe" value="61-80">
+                            61-80% da equipe
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="realocacao_equipe" value="mais_80">
+                            Mais de 80% da equipe
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="realocacao_equipe" value="nao_tenho">
+                            Não tenho equipe criativa interna
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 7: AVATARES CORPORATIVOS -->
+            <div class="section">
+                <h2>🎭 Avatares Corporativos</h2>
+                
+                <div class="question">
+                    <div class="question-label">18. Você já ouviu falar ou viu avatares digitais sendo usados por empresas?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="conhece_avatares" value="sim_uso_regular">
+                            Sim, vejo empresas usando regularmente
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="conhece_avatares" value="sim_ja_vi">
+                            Sim, já vi alguns casos
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="conhece_avatares" value="ouvi_falar">
+                            Ouvi falar, mas nunca vi na prática
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="conhece_avatares" value="nao_conheco">
+                            Não, não conheço essa tecnologia
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">19. Para avatares corporativos, quais casos de uso fariam mais sentido na sua empresa?</div>
+                    <div class="question-subtitle">Selecione todas que se aplicam</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="checkbox" name="avatar_casos_uso" value="treinamentos">
+                            Treinamentos e e-learning interno
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="avatar_casos_uso" value="apresentacao_produtos">
+                            Apresentação de produtos para clientes
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="avatar_casos_uso" value="comunicacao_interna">
+                            Comunicação interna (CEO, RH, etc.)
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="avatar_casos_uso" value="tutoriais_clientes">
+                            Tutoriais e suporte para clientes
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="avatar_casos_uso" value="redes_sociais">
+                            Conteúdo para redes sociais
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="avatar_casos_uso" value="vendas">
+                            Apresentações de vendas
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="avatar_casos_uso" value="eventos">
+                            Eventos e webinars
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="avatar_casos_uso" value="nao_vejo_utilidade">
+                            Não vejo utilidade para nossa empresa
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">20. Qual seria sua maior preocupação com avatares corporativos?</div>
+                    <div class="question-subtitle">Selecione todas que se aplicam</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes_avatar" value="nao_parece_real">
+                            Não parecer real o suficiente
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes_avatar" value="perder_humanizacao">
+                            Perder a humanização da marca
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes_avatar" value="custo_alto">
+                            Custo muito alto para implementar
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes_avatar" value="dificil_personalizar">
+                            Difícil de personalizar para nossa marca
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes_avatar" value="resistencia_publica">
+                            Resistência do público/clientes
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes_avatar" value="questoes_eticas">
+                            Questões éticas e de transparência
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes_avatar" value="manutencao_complexa">
+                            Manutenção muito complexa
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" name="preocupacoes_avatar" value="nenhuma">
+                            Nenhuma preocupação específica
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">21. Se pudesse ter um avatar que representa perfeitamente sua marca, quanto pagaria mensalmente por essa funcionalidade?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="valor_avatar" value="ate_1k">
+                            Até R$ 1.000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="valor_avatar" value="1k_3k">
+                            R$ 1.001 - R$ 3.000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="valor_avatar" value="3k_5k">
+                            R$ 3.001 - R$ 5.000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="valor_avatar" value="5k_10k">
+                            R$ 5.001 - R$ 10.000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="valor_avatar" value="mais_10k">
+                            Mais de R$ 10.000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="valor_avatar" value="nao_pagaria">
+                            Não pagaria por avatares
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="valor_avatar" value="precisa_testar">
+                            Precisaria testar primeiro
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 8: CENÁRIO FUTURO -->
+            <div class="section highlight-question">
+                <h2>🚀 Cenário Futuro - O Que Você Pagaria?</h2>
+                
+                <div class="question">
+                    <div class="question-label">22. Se existisse uma plataforma que pudesse:</div>
+                    <div class="question-subtitle">
+                        • Gerar 300 imagens de produto por mês<br>
+                        • Criar 40 vídeos de produto (30s cada)<br>
+                        • Produzir artes para redes sociais ilimitadas<br>
+                        • Manter total consistência da sua marca<br>
+                        • Com aprovação e controle empresarial<br><br>
+                        <strong>Quanto vocês estariam dispostos a investir mensalmente?</strong>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="valor_plataforma" value="2k-5k">
+                            R$ 2.000 - R$ 5.000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="valor_plataforma" value="5k-10k">
+                            R$ 5.001 - R$ 10.000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="valor_plataforma" value="10k-20k">
+                            R$ 10.001 - R$ 20.000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="valor_plataforma" value="mais_20k">
+                            Mais de R$ 20.000
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="valor_plataforma" value="precisa_demo">
+                            Precisaria ver uma demonstração primeiro
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">23. E se essa plataforma incluísse avatares corporativos (porta-vozes digitais) da sua marca para vídeos?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="avatar_interesse" value="50_mais">
+                            Pagaria 50% a mais pelo add-on
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="avatar_interesse" value="100_mais">
+                            Pagaria 100% a mais pelo add-on
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="avatar_interesse" value="nao_interesse">
+                            Não tenho interesse em avatares
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="avatar_interesse" value="depende_qualidade">
+                            Dependeria da qualidade/realismo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="avatar_interesse" value="testar_primeiro">
+                            Precisaria testar primeiro
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 9: VALIDAÇÃO FINAL -->
+            <div class="section">
+                <h2>🎯 Validação Final</h2>
+                
+                <div class="question">
+                    <div class="question-label">24. Depois de responder este questionário, como você classifica a urgência de otimizar a criação de conteúdo na sua empresa?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="urgencia" value="extremamente_urgente">
+                            🔥 Extremamente urgente
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="urgencia" value="muito_importante">
+                            ⚡ Muito importante
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="urgencia" value="moderadamente_importante">
+                            📊 Moderadamente importante
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="urgencia" value="pouco_importante">
+                            📝 Pouco importante
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="urgencia" value="nao_prioridade">
+                            ⏰ Não é prioridade agora
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">25. Gostaria de ser contactado quando tivermos uma solução disponível?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="contato_interesse" value="sim_demo">
+                            ✅ Sim, gostaria de ver uma demo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="contato_interesse" value="sim_email">
+                            📧 Sim, mas apenas informações por email
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="contato_interesse" value="talvez">
+                            🤔 Talvez, dependendo da proposta
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="contato_interesse" value="nao_interesse">
+                            ❌ Não tenho interesse no momento
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 10: DADOS PARA CONTATO -->
+            <div class="section">
+                <h2>📞 Dados para Contato</h2>
+                
+                <div class="grid-2">
+                    <div class="question">
+                        <div class="question-label">26. Nome completo:</div>
+                        <input type="text" class="text-input" name="nome" placeholder="Seu nome completo" required>
+                    </div>
+                    <div class="question">
+                        <div class="question-label">27. Cargo na empresa:</div>
+                        <input type="text" class="text-input" name="cargo" placeholder="Seu cargo na empresa">
+                    </div>
+                    <div class="question">
+                        <div class="question-label">28. Empresa:</div>
+                        <input type="text" class="text-input" name="empresa" placeholder="Nome da sua empresa" required>
+                    </div>
+                    <div class="question">
+                        <div class="question-label">29. WhatsApp:</div>
+                        <input type="tel" class="text-input" name="whatsapp" placeholder="(11) 99999-9999">
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-label">30. Comentários adicionais ou necessidades específicas:</div>
+                    <textarea class="text-input" name="comentarios" rows="4" placeholder="Conte-nos mais sobre suas necessidades específicas ou desafios únicos..."></textarea>
+                </div>
+            </div>
+
+            <div class="submit-section">
+                <button type="submit" class="submit-btn">🚀 Enviar Pesquisa</button>
+                <p style="margin-top: 20px; color: #666; font-size: 0.9em;">
+                    <em>🎉 Obrigado pelo seu tempo! Suas respostas são fundamentais para desenvolvermos uma solução que realmente atenda às necessidades do mercado brasileiro.<br><br>
+                    📧 Você receberá um relatório exclusivo com os insights da pesquisa em breve.</em>
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Progress bar
+        function updateProgress() {
+            const form = document.getElementById('contentForm');
+            const inputs = form.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked, input[type="text"]:not([value=""]), input[type="email"]:not([value=""]), input[type="tel"]:not([value=""]), input[type="number"]:not([value=""]), textarea:not([value=""]), select:not([value=""])');
+            const totalQuestions = 30;
+            const progress = Math.min((inputs.length / totalQuestions) * 100, 100);
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Add event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('contentForm');
+            const inputs = form.querySelectorAll('input, textarea, select');
+            
+            inputs.forEach(input => {
+                input.addEventListener('change', updateProgress);
+                input.addEventListener('input', updateProgress);
+            });
+
+            // Form submission success message
+            form.addEventListener('submit', function(e) {
+                // Let the form submit naturally to Formspree
+                setTimeout(() => {
+                    alert('✅ Obrigado! Sua pesquisa foi enviada com sucesso. Entraremos em contato em breve!');
+                }, 100);
+            });
+        });
+
+        // Click handling for options
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function(e) {
+                const input = this.querySelector('input');
+                if (input && input.type === 'radio' && e.target !== input) {
+                    input.checked = true;
+                    updateProgress();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
